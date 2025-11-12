@@ -1,0 +1,26 @@
+{
+  "appId": "com.shootertrack.cta",
+  "appName": "ShooterTrack CTA",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "BarcodeScanner": {
+      "cameraDirection": "back",
+      "targetedFormats": ["QR_CODE"],
+      "showFlipCameraButton": true,
+      "showTorchButton": true,
+      "torchOn": false,
+      "prompt": "Aponte para o QR Code",
+      "resultDisplayDuration": 500
+    }
+  },
+  "android": {
+    "allowMixedContent": true,
+    "useLegacyBridge": false
+  },
+  "ios": {
+    "contentInset": "always"
+  }
+}

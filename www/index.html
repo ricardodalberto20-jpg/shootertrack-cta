@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1f2937">
+    <title>ShooterTrack CTA</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS Customizado -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- iOS Meta Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body class="bg-gray-100">
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="fixed inset-0 bg-gray-900 flex items-center justify-center z-50">
+        <div class="text-center">
+            <i class="fas fa-crosshairs text-6xl text-blue-500 animate-pulse mb-4"></i>
+            <h1 class="text-2xl font-bold text-white">ShooterTrack CTA</h1>
+            <p class="text-gray-400 mt-2">Carregando...</p>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="app" class="hidden">
+        <!-- Header -->
+        <header class="bg-gray-800 text-white shadow-lg sticky top-0 z-40">
+            <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-crosshairs text-2xl text-blue-400"></i>
+                    <h1 class="text-xl font-bold">ShooterTrack CTA</h1>
+                </div>
+                <button id="menuBtn" class="text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Content Container -->
+        <main id="contentArea" class="container mx-auto px-4 py-6 pb-24">
+            <!-- Conteúdo dinâmico será inserido aqui -->
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="fixed bottom-0 left-0 right-0 bg-white shadow-lg border-t border-gray-200 z-40">
+            <div class="flex justify-around items-center h-16">
+                <button class="nav-btn flex flex-col items-center flex-1 py-2 text-gray-600 hover:text-blue-600 transition" data-view="home">
+                    <i class="fas fa-home text-xl mb-1"></i>
+                    <span class="text-xs">Início</span>
+                </button>
+                <button class="nav-btn flex flex-col items-center flex-1 py-2 text-gray-600 hover:text-blue-600 transition" data-view="scan">
+                    <i class="fas fa-qrcode text-xl mb-1"></i>
+                    <span class="text-xs">Scan</span>
+                </button>
+                <button class="nav-btn flex flex-col items-center flex-1 py-2 text-gray-600 hover:text-blue-600 transition" data-view="items">
+                    <i class="fas fa-box text-xl mb-1"></i>
+                    <span class="text-xs">Itens</span>
+                </button>
+                <button class="nav-btn flex flex-col items-center flex-1 py-2 text-gray-600 hover:text-blue-600 transition" data-view="collaborators">
+                    <i class="fas fa-users text-xl mb-1"></i>
+                    <span class="text-xs">Pessoas</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Side Menu (Overlay) -->
+        <div id="sideMenu" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+            <div class="fixed right-0 top-0 bottom-0 w-64 bg-white shadow-xl transform transition-transform duration-300 translate-x-full" id="menuPanel">
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-xl font-bold text-gray-800">Menu</h2>
+                        <button id="closeMenuBtn" class="text-gray-600">
+                            <i class="fas fa-times text-2xl"></i>
+                        </button>
+                    </div>
+                    <ul class="space-y-4">
+                        <li>
+                            <button class="menu-item w-full text-left px-4 py-3 rounded-lg hover:bg-gray-100" data-view="loans">
+                                <i class="fas fa-exchange-alt mr-3 text-blue-600"></i>
+                                Empréstimos Ativos
+                            </button>
+                        </li>
+                        <li>
+                            <button class="menu-item w-full text-left px-4 py-3 rounded-lg hover:bg-gray-100" data-view="history">
+                                <i class="fas fa-history mr-3 text-green-600"></i>
+                                Histórico
+                            </button>
+                        </li>
+                        <li>
+                            <button class="menu-item w-full text-left px-4 py-3 rounded-lg hover:bg-gray-100" data-view="settings">
+                                <i class="fas fa-cog mr-3 text-gray-600"></i>
+                                Configurações
+                            </button>
+                        </li>
+                        <li>
+                            <button id="exportDataBtn" class="w-full text-left px-4 py-3 rounded-lg hover:bg-gray-100">
+                                <i class="fas fa-download mr-3 text-purple-600"></i>
+                                Exportar Dados
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Container -->
+        <div id="modalContainer"></div>
+
+        <!-- Toast Notifications -->
+        <div id="toastContainer" class="fixed top-20 left-4 right-4 z-50 space-y-2"></div>
+    </div>
+
+    <!-- Capacitor Core -->
+    <script src="https://cdn.jsdelivr.net/npm/@capacitor/core@5/dist/capacitor.js"></script>
+    
+    <!-- App Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/scanner.js"></script>
+    <script src="js/views.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

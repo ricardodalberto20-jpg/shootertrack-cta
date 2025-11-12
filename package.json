@@ -1,0 +1,28 @@
+{
+  "name": "shootertrack-cta",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "dev": "npx http-server www -p 8080 -o",
+    "build": "echo 'PWA build ready'",
+    "sync": "npx cap sync",
+    "android": "npx cap open android",
+    "ios": "npx cap open ios",
+    "copy": "npx cap copy",
+    "update": "npx cap update"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@capacitor-community/barcode-scanner": "^4.0.1",
+    "@capacitor/android": "^5.7.8",
+    "@capacitor/cli": "^5.7.8",
+    "@capacitor/core": "^5.7.8",
+    "@capacitor/ios": "^5.7.8"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}
